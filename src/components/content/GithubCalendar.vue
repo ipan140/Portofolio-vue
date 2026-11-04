@@ -115,8 +115,8 @@
                     <!-- Heatmap Grid: only the SVG grid scrolls horizontally -->
                     <div v-else>
                         <div class="overflow-x-auto custom-scroll pb-1 touch-pan-x">
-                            <div class="w-full min-w-[690px] pr-2">
-                                <svg viewBox="0 0 724 112" class="w-full h-auto block select-none overflow-visible" preserveAspectRatio="xMidYMid meet">
+                            <div class="w-full min-w-[745px]">
+                                <svg viewBox="0 0 745 112" class="w-full h-auto block select-none overflow-visible" preserveAspectRatio="xMidYMid meet">
                                     <!-- Month labels -->
                                     <text v-for="(m, idx) in months" :key="idx" :x="m.x" y="9"
                                         class="text-[10px] fill-current text-text-muted font-sans" font-size="10">
@@ -312,7 +312,7 @@ const activeWeeks = computed(() => {
     return list;
 });
 
-// Label bulan yang sejajar secara akurat dengan posisi minggu & tidak terpotong di tepi kanan
+// Label bulan yang sejajar secara akurat dengan posisi minggu
 const months = computed(() => {
     const labels: { name: string; x: number }[] = [];
     let lastMonth = '';
@@ -322,11 +322,9 @@ const months = computed(() => {
             const d = new Date(validDay.date + 'T00:00:00');
             const m = d.toLocaleString('en-US', { month: 'short' });
             if (m !== lastMonth) {
-                // Beri batas maksimum x agar bulan terakhir (Dec) tidak menyenggol tepi kanan
-                const posX = Math.min(24 + wIdx * 13, 672);
                 labels.push({
                     name: m,
-                    x: posX
+                    x: 24 + wIdx * 13
                 });
                 lastMonth = m;
             }
