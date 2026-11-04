@@ -313,10 +313,10 @@ const filteredProjects = computed(() => {
 
                 <!-- Content Area -->
                 <div class="flex flex-col justify-center gap-1.5 flex-1 min-w-0 pr-1">
-                    <!-- Title & Type Badge -->
-                    <div class="flex items-center justify-between gap-2 min-w-0">
+                    <!-- Title & Type Badge: Di mobile badge turun ke bawah judul agar tidak terpotong -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between items-start gap-1 sm:gap-2 min-w-0">
                         <h4
-                            class="text-[11.5px] sm:text-[13px] font-bold text-text-main truncate group-hover:text-brand-pink transition-colors flex-1 min-w-0"
+                            class="text-[12px] sm:text-[13px] font-bold text-text-main group-hover:text-brand-pink transition-colors leading-snug flex-1 min-w-0"
                             :title="item.name"
                         >
                             {{ item.name }}
@@ -331,9 +331,7 @@ const filteredProjects = computed(() => {
                                 'bg-amber-500/15 text-amber-500'
                             ]"
                         >
-                            <!-- Teks ringkas di mobile agar tidak mendesak layout -->
-                            <span class="sm:hidden">{{ formatMobileType(item.type) }}</span>
-                            <span class="hidden sm:inline">{{ item.type }}</span>
+                            {{ item.type }}
                         </span>
                     </div>
 
