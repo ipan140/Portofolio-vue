@@ -1,8 +1,22 @@
 <script setup>
 import { ref, computed } from 'vue';
-import VirtualScroller from 'primevue/virtualscroller';
 
 const searchQuery = ref('');
+
+// Helper untuk menyingkat teks badge tipe proyek di mobile agar tidak terpotong
+const formatMobileType = (type) => {
+    if (!type) return '';
+    if (type.includes('Fullstack')) return 'Fullstack';
+    if (type.includes('Backend')) return 'Backend';
+    if (type.includes('Mobile')) return 'Mobile';
+    if (type.includes('Web App') || type.includes('Web Application')) return 'Web App';
+    if (type.includes('Website')) return 'Website';
+    if (type.includes('UI/UX')) return 'UI/UX';
+    if (type.includes('IoT')) return 'IoT';
+    if (type.includes('AI')) return 'AI Suite';
+    if (type.includes('Game')) return 'Game Dev';
+    return type;
+};
 
 // Data projects: Unified FE & BE into single entries, using lightweight icons instead of heavy images for zero lag
 const projects = ref([
@@ -275,120 +289,102 @@ const filteredProjects = computed(() => {
             </div>
         </div>
 
-        <!-- Virtual Scroller with zero-lag icons -->
-        <VirtualScroller
-            :items="filteredProjects"
-            :itemSize="108"
-            class="border border-surface-border dark:border-surface-border-dark rounded-xl"
-            style="width: 100%; height: 440px"
+        <!-- Clean, Responsive Scrollable Projects List -->
+        <div
+            class="border border-surface-border dark:border-surface-border-dark rounded-xl max-h-[460px] overflow-y-auto overflow-x-hidden custom-scroll divide-y divide-surface-border dark:divide-surface-border-dark bg-white/20 dark:bg-white/[0.01]"
         >
-            <template v-slot:item="{ item, options }">
+            <div
+                v-for="(item, index) in filteredProjects"
+                :key="item.name"
+                :class="[
+                    'group flex items-start sm:items-center gap-2.5 sm:gap-3.5 p-3 sm:p-3.5 transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.04]',
+                    { 'bg-surface-bg/40 dark:bg-white/[0.02]': index % 2 === 1 }
+                ]"
+            >
+                <!-- Lightweight Theme-Colored Icon Box -->
                 <div
                     :class="[
-                        'group flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3 border-b border-surface-border dark:border-surface-border-dark last:border-b-0 transition-colors w-full box-border',
-                        { 'bg-surface-bg/40 dark:bg-white/[0.02]': options.odd }
+                        'w-10 h-10 sm:w-14 sm:h-14 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 group-hover:scale-105 shadow-2xs mt-0.5 sm:mt-0',
+                        item.iconBg
                     ]"
-                    style="height: 108px"
                 >
-                    <!-- Lightweight Theme-Colored Icon Box (Compact on Mobile) -->
-                    <div
-                        :class="[
-                            'w-11 h-11 sm:w-16 sm:h-16 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 group-hover:scale-105 shadow-2xs',
-                            item.iconBg
-                        ]"
-                    >
-                        <i :class="[item.icon, 'text-[18px] sm:text-[24px]']"></i>
+                    <i :class="[item.icon, 'text-[17px] sm:text-[22px]']"></i>
+                </div>
+
+                <!-- Content Area -->
+                <div class="flex flex-col justify-center gap-1.5 flex-1 min-w-0 pr-1">
+                    <!-- Title & Type Badge -->
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                        <h4
+                            class="text-[11.5px] sm:text-[13px] font-bold text-text-main truncate group-hover:text-brand-pink transition-colors flex-1 min-w-0"
+                            :title="item.name"
+                        >
+                            {{ item.name }}
+                        </h4>
+                        <span
+                            :class="[
+                                'text-[7.5px] sm:text-[8px] font-semibold px-2 py-0.5 rounded-full shrink-0 uppercase tracking-wider whitespace-nowrap',
+                                item.typeColor === 'brand' ? 'bg-brand-pink/15 text-brand-pink' :
+                                item.typeColor === 'blue' ? 'bg-blue-500/15 text-blue-500' :
+                                item.typeColor === 'green' ? 'bg-emerald-500/15 text-emerald-500' :
+                                item.typeColor === 'purple' ? 'bg-purple-500/15 text-purple-500' :
+                                'bg-amber-500/15 text-amber-500'
+                            ]"
+                        >
+                            <!-- Teks ringkas di mobile agar tidak mendesak layout -->
+                            <span class="sm:hidden">{{ formatMobileType(item.type) }}</span>
+                            <span class="hidden sm:inline">{{ item.type }}</span>
+                        </span>
                     </div>
 
-                    <!-- Content (Responsive & Truncated Cleanly) -->
-                    <div class="flex flex-col justify-center gap-1 overflow-hidden flex-1 min-w-0 pr-1.5 sm:pr-2">
-                        <div class="flex items-center justify-between gap-1.5 min-w-0">
-                            <h4
-                                class="text-[11px] sm:text-[12px] font-bold text-text-main truncate group-hover:text-brand-pink transition-colors flex-1 min-w-0"
-                                :title="item.name"
-                            >
-                                {{ item.name }}
-                            </h4>
-                            <span
-                                :class="[
-                                    'text-[7px] sm:text-[8px] font-semibold px-1.5 sm:px-2 py-0.5 rounded-full shrink-0 uppercase tracking-wider',
-                                    item.typeColor === 'brand' ? 'bg-brand-pink/15 text-brand-pink' :
-                                    item.typeColor === 'blue' ? 'bg-blue-500/15 text-blue-500' :
-                                    item.typeColor === 'green' ? 'bg-emerald-500/15 text-emerald-500' :
-                                    item.typeColor === 'purple' ? 'bg-purple-500/15 text-purple-500' :
-                                    'bg-amber-500/15 text-amber-500'
-                                ]"
-                            >
-                                {{ item.type }}
-                            </span>
-                        </div>
+                    <!-- Description -->
+                    <p class="text-[9.5px] sm:text-[10.5px] text-text-muted line-clamp-2 leading-relaxed">
+                        {{ item.description }}
+                    </p>
 
-                        <p class="text-[9px] sm:text-[10px] text-text-muted line-clamp-2 leading-relaxed">
-                            {{ item.description }}
-                        </p>
-
-                        <!-- Tech tags -->
-                        <div class="flex items-center gap-1 mt-0.5 overflow-hidden">
-                            <span
-                                v-for="tag in item.tags"
-                                :key="tag"
-                                class="text-[7.5px] sm:text-[8px] font-medium bg-gray-100 dark:bg-white/5 text-text-muted px-1.5 py-0.5 rounded shrink-0"
-                            >
-                                {{ tag }}
-                            </span>
-                        </div>
+                    <!-- Tech tags -->
+                    <div class="flex flex-wrap items-center gap-1 mt-0.5">
+                        <span
+                            v-for="tag in item.tags"
+                            :key="tag"
+                            class="text-[7.5px] sm:text-[8px] font-medium bg-gray-100 dark:bg-white/5 text-text-muted px-1.5 py-0.5 rounded"
+                        >
+                            {{ tag }}
+                        </span>
                     </div>
                 </div>
-            </template>
-        </VirtualScroller>
+            </div>
+        </div>
     </div>
 </template>
 
 <style scoped>
-/* Scroller Container styling */
-:deep(.p-virtualscroller),
-:deep(.p-virtualscroller-viewport),
-:deep(.p-virtualscroller-content) {
-    overflow-x: hidden !important;
-}
-
-:deep(.p-virtualscroller-viewport) {
-    scrollbar-width: thin;
-    scrollbar-color: #252a36 transparent;
-}
-
-:deep(.p-virtualscroller-viewport::-webkit-scrollbar),
-:deep(.p-virtualscroller::-webkit-scrollbar) {
+.custom-scroll::-webkit-scrollbar {
     width: 5px;
-    height: 5px;
 }
 
-:deep(.p-virtualscroller-viewport::-webkit-scrollbar-track),
-:deep(.p-virtualscroller::-webkit-scrollbar-track) {
+.custom-scroll::-webkit-scrollbar-track {
     background: transparent;
 }
 
-:deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb),
-:deep(.p-virtualscroller::-webkit-scrollbar-thumb) {
+.custom-scroll::-webkit-scrollbar-thumb {
     background: #e2e4e9;
     border-radius: 10px;
 }
 
-.dark :deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb),
-.dark :deep(.p-virtualscroller::-webkit-scrollbar-thumb),
-[data-theme='dark'] :deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb),
-[data-theme='dracula'] :deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb),
-[data-theme='procyon'] :deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb) {
+.dark .custom-scroll::-webkit-scrollbar-thumb,
+[data-theme='dark'] .custom-scroll::-webkit-scrollbar-thumb,
+[data-theme='dracula'] .custom-scroll::-webkit-scrollbar-thumb,
+[data-theme='procyon'] .custom-scroll::-webkit-scrollbar-thumb {
     background: #252a36;
 }
 
-:deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb:hover),
-:deep(.p-virtualscroller::-webkit-scrollbar-thumb:hover) {
+.custom-scroll::-webkit-scrollbar-thumb:hover {
     background: #cbd5e1;
 }
 
-.dark :deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb:hover),
-[data-theme='dark'] :deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb:hover) {
+.dark .custom-scroll::-webkit-scrollbar-thumb:hover,
+[data-theme='dark'] .custom-scroll::-webkit-scrollbar-thumb:hover {
     background: #373e4d;
 }
 </style>
