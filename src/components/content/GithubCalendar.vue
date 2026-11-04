@@ -112,47 +112,49 @@
                         </button>
                     </div>
 
-                    <!-- Heatmap Grid -->
-                    <div v-else class="overflow-x-auto custom-scroll pb-1 touch-pan-x">
-                        <div class="w-full min-w-[690px] pr-2">
-                            <svg viewBox="0 0 724 112" class="w-full h-auto block select-none overflow-visible" preserveAspectRatio="xMidYMid meet">
-                                <!-- Month labels -->
-                                <text v-for="(m, idx) in months" :key="idx" :x="m.x" y="9"
-                                    class="text-[10px] fill-current text-text-muted font-sans" font-size="10">
-                                    {{ m.name }}
-                                </text>
+                    <!-- Heatmap Grid: only the SVG grid scrolls horizontally -->
+                    <div v-else>
+                        <div class="overflow-x-auto custom-scroll pb-1 touch-pan-x">
+                            <div class="w-full min-w-[690px] pr-2">
+                                <svg viewBox="0 0 724 112" class="w-full h-auto block select-none overflow-visible" preserveAspectRatio="xMidYMid meet">
+                                    <!-- Month labels -->
+                                    <text v-for="(m, idx) in months" :key="idx" :x="m.x" y="9"
+                                        class="text-[10px] fill-current text-text-muted font-sans" font-size="10">
+                                        {{ m.name }}
+                                    </text>
 
-                                <!-- Weekday labels -->
-                                <text x="2" y="37" class="text-[9px] fill-current text-text-muted font-sans" font-size="9">Mon</text>
-                                <text x="2" y="63" class="text-[9px] fill-current text-text-muted font-sans" font-size="9">Wed</text>
-                                <text x="2" y="89" class="text-[9px] fill-current text-text-muted font-sans" font-size="9">Fri</text>
+                                    <!-- Weekday labels -->
+                                    <text x="2" y="37" class="text-[9px] fill-current text-text-muted font-sans" font-size="9">Mon</text>
+                                    <text x="2" y="63" class="text-[9px] fill-current text-text-muted font-sans" font-size="9">Wed</text>
+                                    <text x="2" y="89" class="text-[9px] fill-current text-text-muted font-sans" font-size="9">Fri</text>
 
-                                <!-- Heatmap cells -->
-                                <g v-for="(week, wIdx) in activeWeeks" :key="wIdx">
-                                    <rect v-for="(day, dIdx) in week" :key="day.date"
-                                        :x="24 + wIdx * 13"
-                                        :y="16 + dIdx * 13"
-                                        width="10"
-                                        height="10"
-                                        rx="2"
-                                        ry="2"
-                                        :class="['calendar-cell', `level-${day.level}`]"
-                                        @mouseenter="handleMouseEnter($event, day)"
-                                        @mouseleave="handleMouseLeave"
-                                    />
-                                </g>
-                            </svg>
+                                    <!-- Heatmap cells -->
+                                    <g v-for="(week, wIdx) in activeWeeks" :key="wIdx">
+                                        <rect v-for="(day, dIdx) in week" :key="day.date"
+                                            :x="24 + wIdx * 13"
+                                            :y="16 + dIdx * 13"
+                                            width="10"
+                                            height="10"
+                                            rx="2"
+                                            ry="2"
+                                            :class="['calendar-cell', `level-${day.level}`]"
+                                            @mouseenter="handleMouseEnter($event, day)"
+                                            @mouseleave="handleMouseLeave"
+                                        />
+                                    </g>
+                                </svg>
+                            </div>
                         </div>
 
-                        <!-- Footer of Calendar Box as in GitHub -->
+                        <!-- Footer of Calendar Box: Outside scroll container, stays anchored & visible at all times! -->
                         <div v-if="activityOverview" class="flex items-center justify-between mt-3 text-[10px] text-text-muted pt-2 border-t border-surface-border/50 dark:border-surface-border-dark/50 transition-opacity">
                             <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-settings-on-your-profile/why-are-my-contributions-not-showing-up-on-my-profile"
                                 target="_blank"
-                                class="hover:text-brand-pink transition-colors">
+                                class="hover:text-brand-pink transition-colors truncate pr-2">
                                 Learn how we count contributions
                             </a>
 
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex items-center gap-1.5 shrink-0">
                                 <span>Less</span>
                                 <div class="flex items-center gap-1">
                                     <span class="w-[10px] h-[10px] rounded-[2px] calendar-cell level-0 inline-block"></span>

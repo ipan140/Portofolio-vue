@@ -317,3 +317,63 @@
     @apply shrink-0;
   }
 }
+
+
+/* Sleek Consistent Scrollbars Across the Entire Application */
+::-webkit-scrollbar,
+.custom-scroll::-webkit-scrollbar,
+.p-virtualscroller-viewport::-webkit-scrollbar,
+.p-virtualscroller::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track,
+.custom-scroll::-webkit-scrollbar-track,
+.p-virtualscroller-viewport::-webkit-scrollbar-track,
+.p-virtualscroller::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb,
+.custom-scroll::-webkit-scrollbar-thumb,
+.p-virtualscroller-viewport::-webkit-scrollbar-thumb,
+.p-virtualscroller::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover,
+.custom-scroll::-webkit-scrollbar-thumb:hover,
+.p-virtualscroller-viewport::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb,
+.dark .custom-scroll::-webkit-scrollbar-thumb,
+.dark .p-virtualscroller-viewport::-webkit-scrollbar-thumb,
+[data-theme='dark'] ::-webkit-scrollbar-thumb,
+[data-theme='dark'] .custom-scroll::-webkit-scrollbar-thumb,
+[data-theme='dark'] .p-virtualscroller-viewport::-webkit-scrollbar-thumb,
+[data-theme='dracula'] ::-webkit-scrollbar-thumb,
+[data-theme='dracula'] .p-virtualscroller-viewport::-webkit-scrollbar-thumb,
+[data-theme='procyon'] ::-webkit-scrollbar-thumb,
+[data-theme='procyon'] .p-virtualscroller-viewport::-webkit-scrollbar-thumb {
+  background: #252a36;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover,
+[data-theme='dark'] ::-webkit-scrollbar-thumb:hover,
+[data-theme='dracula'] ::-webkit-scrollbar-thumb:hover,
+[data-theme='procyon'] ::-webkit-scrollbar-thumb:hover {
+  background: #373e4d;
+}
+
+.p-virtualscroller-viewport,
+.p-virtualscroller {
+  overflow-x: hidden !important;
+}
+
+* {
+  scrollbar-width: thin;
+}
