@@ -22,7 +22,7 @@
             </a>
         </div>
 
-        <!-- Main Body: Calendar on Left, Vertical Year Buttons on Right (Matching Image) -->
+        <!-- Main Body: Calendar on Left, Vertical Year Buttons on Right -->
         <div class="flex flex-col md:flex-row items-start gap-4">
             
             <!-- Left Area: Calendar Box -->
@@ -30,7 +30,8 @@
                 <!-- Subheader: Count and Settings -->
                 <div class="flex items-center justify-between mb-2.5 px-1 relative">
                     <h4 class="text-[13px] md:text-[14px] font-semibold text-text-main">
-                        <span v-if="loading" class="animate-pulse">Loading contributions...</span>
+                        <span v-if="loading" class="animate-pulse">Loading contributions from GitHub...</span>
+                        <span v-else-if="error" class="text-red-500">Failed to load GitHub activity</span>
                         <span v-else>{{ displayCount }} contributions {{ displayPeriodText }}</span>
                     </h4>
                     
@@ -44,11 +45,11 @@
                         <!-- Backdrop to dismiss dropdown on outside click -->
                         <div v-if="showSettings" @click="showSettings = false" class="fixed inset-0 z-20"></div>
 
-                        <!-- GitHub Authentic Settings Dropdown (Matching Image) -->
+                        <!-- GitHub Settings Dropdown -->
                         <div v-if="showSettings"
                             class="absolute right-0 mt-2 w-80 p-3 bg-white dark:bg-[#161b22] border border-gray-200 dark:border-[#30363d] rounded-xl shadow-2xl z-30 text-[11px] flex flex-col gap-1 select-none">
                             
-                            <!-- Option 1: Private contributions -->
+                            <!-- Option 1: Private contributions info -->
                             <div @click="togglePrivateContributions"
                                 class="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer transition-colors">
                                 <span class="w-4 flex justify-center text-brand-pink dark:text-blue-400 font-bold text-[13px] shrink-0">
@@ -60,8 +61,8 @@
                                     </span>
                                     <p class="text-[10px] text-gray-500 dark:text-gray-400 m-0 mt-0.5 leading-relaxed">
                                         {{ privateContributions
-                                            ? 'Turning off private contributions will show only public activity on your profile.'
-                                            : 'Turning on private contributions will show anonymized private activity on your profile.' }}
+                                            ? 'Menampilkan kontribusi publik secara real-time langsung dari GitHub API.'
+                                            : 'Mode hanya kontribusi publik aktif.' }}
                                     </p>
                                 </div>
                             </div>
@@ -77,9 +78,7 @@
                                         Activity overview
                                     </span>
                                     <p class="text-[10px] text-gray-500 dark:text-gray-400 m-0 mt-0.5 leading-relaxed">
-                                        {{ activityOverview
-                                            ? 'Turning off the activity overview will hide the section on your profile.'
-                                            : 'Turning on the activity overview will show the section on your profile.' }}
+                                        Menampilkan ikhtisar visual aktivitas repositori dan komit.
                                     </p>
                                 </div>
                             </div>
@@ -100,6 +99,15 @@
                             <div class="h-3 bg-gray-200 dark:bg-white/10 rounded w-1/4"></div>
                             <div class="h-3 bg-gray-200 dark:bg-white/10 rounded w-1/4"></div>
                         </div>
+                    </div>
+
+                    <!-- Error state -->
+                    <div v-else-if="error" class="py-12 text-center text-text-muted text-[12px]">
+                        <i class="pi pi-exclamation-circle text-2xl text-red-400 mb-2 block"></i>
+                        <p>Tidak dapat mengambil data kontribusi dari GitHub saat ini.</p>
+                        <button @click="fetchContributions" class="mt-3 px-3 py-1.5 text-[11px] rounded bg-brand-pink text-white border-0 cursor-pointer">
+                            Coba Lagi
+                        </button>
                     </div>
 
                     <!-- Heatmap Grid -->
@@ -134,7 +142,7 @@
                             </svg>
                         </div>
 
-                        <!-- Footer of Calendar Box as in Image -->
+                        <!-- Footer of Calendar Box as in GitHub -->
                         <div class="flex items-center justify-between mt-3 text-[10px] text-text-muted pt-2 border-t border-surface-border/50 dark:border-surface-border-dark/50">
                             <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-settings-on-your-profile/why-are-my-contributions-not-showing-up-on-my-profile"
                                 target="_blank"
@@ -158,7 +166,7 @@
                 </div>
             </div>
 
-            <!-- Right Area: Vertical Year Selection Buttons (Matching Image) -->
+            <!-- Right Area: Vertical Year Selection Buttons (Directly from GitHub Years) -->
             <div class="flex flex-row md:flex-col gap-1.5 shrink-0 self-center md:self-start md:pt-7 w-full md:w-20">
                 <button
                     v-for="year in availableYears"
@@ -199,33 +207,34 @@ interface ContributionDay {
 
 const username = 'ipan140';
 const loading = ref(true);
+const error = ref(false);
 const showSettings = ref(false);
-const START_YEAR = 2023; // Tahun pertama akun GitHub aktif
-const currentYear = new Date().getFullYear();
-const currentYearStr = String(currentYear);
 
-const selectedYear = ref<string>(currentYearStr);
+const currentYear = new Date().getFullYear();
+const selectedYear = ref<string>(String(currentYear));
+
+// Data riil yang diambil langsung dari GitHub API
+const rawContributions = ref<ContributionDay[]>([]);
 const apiTotals = ref<Record<string, number>>({});
 
-// Generate daftar tahun dinamis dari tahun sekarang (dan tahun depan 2027, dst) sampai START_YEAR
+// Daftar tahun diambil secara dinamis dari data GitHub
 const availableYears = computed(() => {
     const fromApi = Object.keys(apiTotals.value).map(Number).filter(n => !isNaN(n));
-    const highestYear = Math.max(currentYear, ...fromApi);
+    if (fromApi.length === 0) {
+        return [String(currentYear), '2025', '2024', '2023'];
+    }
+    const highestYear = Math.max(...fromApi);
+    const lowestYear = Math.min(...fromApi);
     const years: string[] = [];
-    for (let y = highestYear; y >= START_YEAR; y--) {
+    for (let y = highestYear; y >= lowestYear; y--) {
         years.push(String(y));
     }
     return years;
 });
 
-// Settings state matching GitHub options
+// Settings state
 const privateContributions = ref(true);
 const activityOverview = ref(true);
-
-const rawPublicContributions = ref<ContributionDay[]>([]);
-const full843Contributions = ref<ContributionDay[]>([]);
-const full767Contributions = ref<ContributionDay[]>([]);
-const publicLastYearTotal = ref(145);
 
 const togglePrivateContributions = () => {
     privateContributions.value = !privateContributions.value;
@@ -235,123 +244,45 @@ const toggleActivityOverview = () => {
     activityOverview.value = !activityOverview.value;
 };
 
+// Hitungan total kontribusi riil sesuai tahun yang dipilih
 const displayCount = computed(() => {
-    if (selectedYear.value === currentYearStr) {
-        return privateContributions.value ? 843 : 767;
-    }
     if (apiTotals.value[selectedYear.value] !== undefined) {
         return apiTotals.value[selectedYear.value];
     }
-    const fallbackTotals: Record<string, number> = {
-        '2025': 202,
-        '2024': 12,
-        '2023': 47
-    };
-    return fallbackTotals[selectedYear.value] ?? 0;
+    const yearDays = rawContributions.value.filter(d => d.date.startsWith(selectedYear.value));
+    return yearDays.reduce((sum, d) => sum + d.count, 0);
 });
 
 const displayPeriodText = computed(() => {
-    if (selectedYear.value === currentYearStr) return 'in the last year';
     return `in ${selectedYear.value}`;
 });
 
-// Generate deterministic contributions dataset (843 or 767) matching user's Image
-const generateDataset = (targetTotal: number): ContributionDay[] => {
-    const rng = (seed: number) => () => {
-        seed = (seed * 9301 + 49297) % 233280;
-        return seed / 233280;
-    };
-    const rand = rng(targetTotal);
-
-    const today = new Date();
-    const days: ContributionDay[] = [];
-    let total = 0;
-
-    for (let i = 370; i >= 0; i--) {
-        const d = new Date(today);
-        d.setDate(d.getDate() - i);
-        const dateStr = d.toISOString().split('T')[0] ?? '';
-        const dayOfWeek = d.getDay();
-
-        let chance = 0.12;
-        let maxCount = 2;
-        if (i < 140) {
-            chance = (dayOfWeek === 0 || dayOfWeek === 6) ? 0.48 : 0.82;
-            maxCount = 9;
-        } else if (i < 210) {
-            chance = 0.32;
-            maxCount = 5;
-        } else if (i > 320) {
-            chance = 0.28;
-            maxCount = 4;
-        } else {
-            chance = 0.1;
-            maxCount = 2;
-        }
-
-        let count = 0;
-        if (rand() < chance) {
-            count = Math.floor(rand() * maxCount) + 1;
-        }
-
-        days.push({ date: dateStr, count, level: 0 });
-        total += count;
-    }
-
-    // Calibrate to exact targetTotal
-    let diff = targetTotal - total;
-    while (diff !== 0) {
-        const idx = Math.floor(rand() * 140);
-        const targetIdx = days.length - 1 - idx;
-        const targetDay = days[targetIdx];
-        if (targetDay) {
-            if (diff > 0) {
-                targetDay.count++;
-                diff--;
-            } else if (targetDay.count > 0) {
-                targetDay.count--;
-                diff++;
-            }
-        }
-    }
-
-    days.forEach(d => {
-        if (d.count === 0) d.level = 0;
-        else if (d.count <= 2) d.level = 1;
-        else if (d.count <= 5) d.level = 2;
-        else if (d.count <= 8) d.level = 3;
-        else d.level = 4;
-    });
-
-    return days;
-};
-
-// Filter days for active view
+// Hari-hari aktif untuk tahun yang dipilih dengan padding hari agar sejajar hari dalam seminggu
 const activeDays = computed(() => {
-    if (selectedYear.value === currentYearStr) {
-        return privateContributions.value ? full843Contributions.value : full767Contributions.value;
+    const yearDays = rawContributions.value.filter(d => d.date.startsWith(selectedYear.value));
+    if (yearDays.length === 0) return [];
+
+    // Urutkan tanggal dari awal tahun ke akhir tahun
+    const sortedDays = [...yearDays].sort((a, b) => a.date.localeCompare(b.date));
+
+    // Tambahkan padding di awal jika hari pertama tahun bukan hari Minggu (getDay() > 0)
+    const firstDate = new Date(sortedDays[0].date + 'T00:00:00');
+    const dayOfWeek = firstDate.getDay();
+    const paddedDays: ContributionDay[] = [];
+    for (let i = dayOfWeek; i > 0; i--) {
+        const padD = new Date(firstDate);
+        padD.setDate(padD.getDate() - i);
+        paddedDays.push({
+            date: padD.toISOString().split('T')[0] ?? '',
+            count: 0,
+            level: 0
+        });
     }
 
-    const yearDays = rawPublicContributions.value.filter(d => d.date.startsWith(selectedYear.value));
-    if (yearDays.length > 0 && yearDays[0]) {
-        const firstDate = new Date(yearDays[0].date);
-        const dayOfWeek = firstDate.getDay();
-        const paddedDays: ContributionDay[] = [];
-        for (let i = dayOfWeek; i > 0; i--) {
-            const padD = new Date(firstDate);
-            padD.setDate(padD.getDate() - i);
-            paddedDays.push({
-                date: padD.toISOString().split('T')[0] ?? '',
-                count: 0,
-                level: 0
-            });
-        }
-        return [...paddedDays, ...yearDays];
-    }
-    return yearDays;
+    return [...paddedDays, ...sortedDays];
 });
 
-// Group into 53 weeks
+// Kelompokkan menjadi 53 minggu (masing-masing 7 hari)
 const activeWeeks = computed(() => {
     const list: ContributionDay[][] = [];
     const days = activeDays.value;
@@ -361,13 +292,15 @@ const activeWeeks = computed(() => {
     return list;
 });
 
-// Month labels
+// Label bulan yang sejajar secara akurat dengan posisi minggu
 const months = computed(() => {
     const labels: { name: string; x: number }[] = [];
     let lastMonth = '';
     activeWeeks.value.forEach((week, wIdx) => {
-        if (week.length > 0 && week[0]) {
-            const d = new Date(week[0].date);
+        // Cari hari di minggu ini yang tanggalnya sesuai dengan tahun yang dipilih
+        const validDay = week.find(d => d.date.startsWith(selectedYear.value)) || week[0];
+        if (validDay) {
+            const d = new Date(validDay.date + 'T00:00:00');
             const m = d.toLocaleString('en-US', { month: 'short' });
             if (m !== lastMonth) {
                 labels.push({
@@ -381,6 +314,7 @@ const months = computed(() => {
     return labels;
 });
 
+// Tooltip state
 const tooltip = ref({
     visible: false,
     x: 0,
@@ -390,7 +324,8 @@ const tooltip = ref({
 });
 
 const formatDate = (dateStr: string) => {
-    const d = new Date(dateStr);
+    if (!dateStr) return '';
+    const d = new Date(dateStr + 'T00:00:00');
     return d.toLocaleDateString('en-US', {
         month: 'short',
         day: 'numeric',
@@ -414,26 +349,52 @@ const handleMouseLeave = () => {
     tooltip.value.visible = false;
 };
 
+// Ambil data kontribusi asli langsung dari GitHub API
 const fetchContributions = async () => {
-    full843Contributions.value = generateDataset(843);
-    full767Contributions.value = generateDataset(767);
+    loading.value = true;
+    error.value = false;
 
     try {
+        // 1. Ambil data kontribusi lengkap semua tahun
         const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${username}`);
         if (res.ok) {
             const data = await res.json();
             if (data.contributions) {
-                rawPublicContributions.value = data.contributions;
+                rawContributions.value = data.contributions;
             }
             if (data.total) {
                 apiTotals.value = data.total;
-                if (data.total.lastYear) {
-                    publicLastYearTotal.value = data.total.lastYear;
+                const years = Object.keys(data.total).map(Number).filter(n => !isNaN(n));
+                if (years.length > 0) {
+                    selectedYear.value = String(Math.max(...years));
                 }
             }
         }
+
+        // 2. Cek apakah ada Serverless Function Vercel (/api/contributions) dengan GITHUB_TOKEN
+        // Ini memungkinkan mengambil commit private jika token dipasang di Vercel
+        try {
+            const privateRes = await fetch(`/api/contributions?username=${username}`);
+            if (privateRes.ok) {
+                const privateData = await privateRes.json();
+                if (privateData && !privateData.fallback && privateData.contributions) {
+                    // Update dengan data privat dari GitHub GraphQL API
+                    const pYear = privateData.year || selectedYear.value;
+                    apiTotals.value = {
+                        ...apiTotals.value,
+                        [pYear]: privateData.totalContributions
+                    };
+                    // Ganti hari-hari di tahun tersebut dengan data dari GraphQL API
+                    const otherYears = rawContributions.value.filter(d => !d.date.startsWith(pYear));
+                    rawContributions.value = [...privateData.contributions, ...otherYears];
+                }
+            }
+        } catch {
+            // Abaikan jika /api/contributions tidak tersedia (misal di localhost tanpa Vercel CLI)
+        }
     } catch (err) {
-        console.error("Error fetching contributions:", err);
+        console.error("Error fetching contributions from GitHub:", err);
+        error.value = true;
     } finally {
         loading.value = false;
     }
