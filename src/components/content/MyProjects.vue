@@ -247,30 +247,30 @@ const filteredProjects = computed(() => {
 
 <template>
     <div
-        class="bg-surface-card dark:bg-surface-card-dark rounded-xl p-5 border border-surface-border dark:border-surface-border-dark transition-colors"
+        class="bg-surface-card dark:bg-surface-card-dark rounded-xl p-3.5 sm:p-5 border border-surface-border dark:border-surface-border-dark transition-colors"
     >
         <!-- Header -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-white/5 flex items-center justify-center shrink-0">
-                    <i class="pi pi-desktop text-brand-pink text-[18px]"></i>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-4 sm:mb-5">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-gray-100 dark:bg-white/5 flex items-center justify-center shrink-0">
+                    <i class="pi pi-desktop text-brand-pink text-[16px] sm:text-[18px]"></i>
                 </div>
                 <div>
-                    <h3 class="text-[14px] font-bold text-text-main">My Projects Library</h3>
-                    <p class="text-[11px] text-text-muted">
+                    <h3 class="text-[13px] sm:text-[14px] font-bold text-text-main">My Projects Library</h3>
+                    <p class="text-[10px] sm:text-[11px] text-text-muted">
                         Menampilkan {{ filteredProjects.length }} dari {{ projects.length }} projects terkurasi (FE & BE terpadu)
                     </p>
                 </div>
             </div>
 
             <!-- Search Filter -->
-            <div class="relative">
+            <div class="relative w-full sm:w-auto">
                 <i class="pi pi-search absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-text-muted"></i>
                 <input
                     v-model="searchQuery"
                     type="text"
                     placeholder="Cari project atau teknologi..."
-                    class="pl-7 pr-3 py-1 rounded-lg bg-gray-100 dark:bg-white/5 border border-surface-border dark:border-surface-border-dark text-[11px] text-text-main placeholder:text-text-muted focus:outline-none focus:border-brand-pink transition-colors w-full sm:w-56"
+                    class="pl-7 pr-3 py-1.5 rounded-lg bg-gray-100 dark:bg-white/5 border border-surface-border dark:border-surface-border-dark text-[11px] text-text-main placeholder:text-text-muted focus:outline-none focus:border-brand-pink transition-colors w-full sm:w-56"
                 />
             </div>
         </div>
@@ -285,30 +285,33 @@ const filteredProjects = computed(() => {
             <template v-slot:item="{ item, options }">
                 <div
                     :class="[
-                        'group flex items-center gap-3.5 p-3 border-b border-surface-border dark:border-surface-border-dark last:border-b-0 transition-colors',
+                        'group flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3 border-b border-surface-border dark:border-surface-border-dark last:border-b-0 transition-colors w-full box-border',
                         { 'bg-surface-bg/40 dark:bg-white/[0.02]': options.odd }
                     ]"
                     style="height: 108px"
                 >
-                    <!-- Lightweight Theme-Colored Icon Box (Zero-Lag) -->
+                    <!-- Lightweight Theme-Colored Icon Box (Compact on Mobile) -->
                     <div
                         :class="[
-                            'w-14 h-14 sm:w-16 sm:h-16 rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 group-hover:scale-105 shadow-2xs',
+                            'w-11 h-11 sm:w-16 sm:h-16 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 group-hover:scale-105 shadow-2xs',
                             item.iconBg
                         ]"
                     >
-                        <i :class="[item.icon, 'text-[22px] sm:text-[24px]']"></i>
+                        <i :class="[item.icon, 'text-[18px] sm:text-[24px]']"></i>
                     </div>
 
-                    <!-- Content -->
-                    <div class="flex flex-col gap-1 overflow-hidden flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <h4 class="text-[12px] font-bold text-text-main truncate group-hover:text-brand-pink transition-colors">
+                    <!-- Content (Responsive & Truncated Cleanly) -->
+                    <div class="flex flex-col justify-center gap-1 overflow-hidden flex-1 min-w-0 pr-1.5 sm:pr-2">
+                        <div class="flex items-center justify-between gap-1.5 min-w-0">
+                            <h4
+                                class="text-[11px] sm:text-[12px] font-bold text-text-main truncate group-hover:text-brand-pink transition-colors flex-1 min-w-0"
+                                :title="item.name"
+                            >
                                 {{ item.name }}
                             </h4>
                             <span
                                 :class="[
-                                    'text-[8px] font-semibold px-2 py-0.5 rounded-full shrink-0 uppercase tracking-wider',
+                                    'text-[7px] sm:text-[8px] font-semibold px-1.5 sm:px-2 py-0.5 rounded-full shrink-0 uppercase tracking-wider',
                                     item.typeColor === 'brand' ? 'bg-brand-pink/15 text-brand-pink' :
                                     item.typeColor === 'blue' ? 'bg-blue-500/15 text-blue-500' :
                                     item.typeColor === 'green' ? 'bg-emerald-500/15 text-emerald-500' :
@@ -320,16 +323,16 @@ const filteredProjects = computed(() => {
                             </span>
                         </div>
 
-                        <p class="text-[10px] text-text-muted line-clamp-2 leading-relaxed">
+                        <p class="text-[9px] sm:text-[10px] text-text-muted line-clamp-2 leading-relaxed">
                             {{ item.description }}
                         </p>
 
                         <!-- Tech tags -->
-                        <div class="flex flex-wrap items-center gap-1 mt-0.5">
+                        <div class="flex items-center gap-1 mt-0.5 overflow-hidden">
                             <span
                                 v-for="tag in item.tags"
                                 :key="tag"
-                                class="text-[8px] font-medium bg-gray-100 dark:bg-white/5 text-text-muted px-1.5 py-0.5 rounded-md"
+                                class="text-[7.5px] sm:text-[8px] font-medium bg-gray-100 dark:bg-white/5 text-text-muted px-1.5 py-0.5 rounded shrink-0"
                             >
                                 {{ tag }}
                             </span>
@@ -342,23 +345,50 @@ const filteredProjects = computed(() => {
 </template>
 
 <style scoped>
-:deep(.p-virtualscroller::-webkit-scrollbar) {
-    width: 5px;
+/* Scroller Container styling */
+:deep(.p-virtualscroller),
+:deep(.p-virtualscroller-viewport),
+:deep(.p-virtualscroller-content) {
+    overflow-x: hidden !important;
 }
 
+:deep(.p-virtualscroller-viewport) {
+    scrollbar-width: thin;
+    scrollbar-color: #252a36 transparent;
+}
+
+:deep(.p-virtualscroller-viewport::-webkit-scrollbar),
+:deep(.p-virtualscroller::-webkit-scrollbar) {
+    width: 5px;
+    height: 5px;
+}
+
+:deep(.p-virtualscroller-viewport::-webkit-scrollbar-track),
 :deep(.p-virtualscroller::-webkit-scrollbar-track) {
     background: transparent;
 }
 
+:deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb),
 :deep(.p-virtualscroller::-webkit-scrollbar-thumb) {
-    background: #cbd5e1;
-    border-radius: 9999px;
+    background: #e2e4e9;
+    border-radius: 10px;
 }
 
+.dark :deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb),
 .dark :deep(.p-virtualscroller::-webkit-scrollbar-thumb),
-[data-theme='dark'] :deep(.p-virtualscroller::-webkit-scrollbar-thumb),
-[data-theme='dracula'] :deep(.p-virtualscroller::-webkit-scrollbar-thumb),
-[data-theme='procyon'] :deep(.p-virtualscroller::-webkit-scrollbar-thumb) {
-    background: #475569;
+[data-theme='dark'] :deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb),
+[data-theme='dracula'] :deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb),
+[data-theme='procyon'] :deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb) {
+    background: #252a36;
+}
+
+:deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb:hover),
+:deep(.p-virtualscroller::-webkit-scrollbar-thumb:hover) {
+    background: #cbd5e1;
+}
+
+.dark :deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb:hover),
+[data-theme='dark'] :deep(.p-virtualscroller-viewport::-webkit-scrollbar-thumb:hover) {
+    background: #373e4d;
 }
 </style>
