@@ -13,21 +13,73 @@ const formatMobileType = (type) => {
     if (type.includes('Website')) return 'Website';
     if (type.includes('UI/UX')) return 'UI/UX';
     if (type.includes('IoT')) return 'IoT';
-    if (type.includes('AI')) return 'AI Suite';
+    if (type.includes('AI')) return 'AI Tools';
+    if (type.includes('Cloud')) return 'Cloud';
     if (type.includes('Game')) return 'Game Dev';
     return type;
 };
 
-// Data projects: Unified FE & BE into single entries, using lightweight icons instead of heavy images for zero lag
+// Data projects: Diangkat langsung dari seluruh repositori nyata GitHub @ipan140 (FE & BE terpadu)
 const projects = ref([
     {
-        name: 'Sistem Pengajuan Surat RT/RW',
+        name: 'ArtCraft Suite — AI Skills & Design Hub',
+        type: 'Developer Tools & AI',
+        typeColor: 'purple',
+        icon: 'pi pi-sparkles',
+        iconBg: 'bg-purple-500/15 border-purple-500/30 text-purple-500',
+        githubUrl: 'https://github.com/ipan140/Artcraft-skill',
+        description: 'Suite perkakas AI skills & CLI developer hub berbasis TypeScript dan Node.js untuk otomasi workflow, design scaffolding, dan manajemen skill arsitektural.',
+        tags: ['TypeScript', 'CLI Tool', 'AI Skills', 'Node.js', 'Automation']
+    },
+    {
+        name: 'UltraFast Link Shortener & Telemetry Engine',
         type: 'Fullstack (FE + BE)',
         typeColor: 'brand',
-        icon: 'pi pi-building',
+        icon: 'pi pi-link',
         iconBg: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-500',
-        description: 'Platform administrasi mandiri warga RT/RW terpadu. Menggabungkan frontend Astro modern yang cepat dan backend REST API TypeScript yang scalable.',
-        tags: ['Astro', 'TypeScript', 'Tailwind CSS', 'REST API']
+        githubUrl: 'https://github.com/ipan140/FE-LinkShortener',
+        description: 'Platform URL shortener berkecepatan tinggi dengan smart routing, telemetri analitik real-time, frontend Astro 6 & Tailwind v4, serta backend Go 1.24, PostgreSQL, dan Redis.',
+        tags: ['Astro', 'Go (Golang)', 'PostgreSQL', 'Redis', 'Tailwind v4']
+    },
+    {
+        name: 'Smart Parking System (Monorepo IoT & AI)',
+        type: 'IoT & Microservices',
+        typeColor: 'green',
+        icon: 'pi pi-car',
+        iconBg: 'bg-sky-500/15 border-sky-500/30 text-sky-500',
+        githubUrl: 'https://github.com/ipan140/Smart-Parking',
+        description: 'Sistem parkir pintar terintegrasi arsitektur monorepo: IoT & Gate Controller Hub berbasis Go (MQTT, Echo, GORM) dipadukan dengan Core AI Brain berbasis FastAPI Python.',
+        tags: ['Python', 'FastAPI', 'Go (Golang)', 'MQTT', 'IoT', 'Echo GORM']
+    },
+    {
+        name: 'Learning Bahasa - Aksara Dunia & Audio Engine',
+        type: 'Fullstack (FE + BE)',
+        typeColor: 'brand',
+        icon: 'pi pi-language',
+        iconBg: 'bg-indigo-500/15 border-indigo-500/30 text-indigo-500',
+        githubUrl: 'https://github.com/ipan140/Learning-bahasa',
+        description: 'Platform edukasi interaktif untuk mempelajari aksara asing dunia (Jepang, Korea, Arab, dll) dengan audio engine, frontend Astro responsif, dan backend Go Echo v4 Clean 5-Tier.',
+        tags: ['Astro', 'Go (Golang)', 'Echo v4', 'Tailwind CSS', 'Clean Architecture']
+    },
+    {
+        name: 'Bank Sampah Enterprise Ecosystem',
+        type: 'Enterprise Backend',
+        typeColor: 'purple',
+        icon: 'pi pi-box',
+        iconBg: 'bg-teal-500/15 border-teal-500/30 text-teal-500',
+        githubUrl: 'https://github.com/ipan140/Bank-Sampah',
+        description: 'Ekosistem pengelolaan bank sampah modern berbasis Modular Monolith Architecture dalam Go. Terkompilasi mandiri menjadi single deployable binary dengan performa tinggi.',
+        tags: ['Go (Golang)', 'Modular Monolith', 'Enterprise', 'PostgreSQL', 'REST API']
+    },
+    {
+        name: 'LinkKerjaku - Jobseeker & Recruitment Portal',
+        type: 'Fullstack (FE + BE)',
+        typeColor: 'brand',
+        icon: 'pi pi-briefcase',
+        iconBg: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-500',
+        githubUrl: 'https://github.com/ipan140/FE-jobseeker',
+        description: 'Portal karir dan pencarian kerja terintegrasi. Menghubungkan pelamar kerja dengan rekruter via filter karir, resume submission, frontend TypeScript, dan backend Laravel Blade.',
+        tags: ['TypeScript', 'FastAPI', 'Laravel', 'Blade', 'Job Portal']
     },
     {
         name: 'ERP Enterprise Resource Planning System',
@@ -35,6 +87,7 @@ const projects = ref([
         typeColor: 'brand',
         icon: 'pi pi-server',
         iconBg: 'bg-blue-500/15 border-blue-500/30 text-blue-500',
+        githubUrl: 'https://github.com/ipan140/Frontend-ERP',
         description: 'Sistem ERP terpadu untuk otomasi bisnis, inventaris stok, dan manajemen operasional dengan frontend Vue.js interaktif dan backend microservice Go & PHP.',
         tags: ['Vue.js', 'Go (Golang)', 'PHP', 'PostgreSQL', 'MySQL']
     },
@@ -44,62 +97,9 @@ const projects = ref([
         typeColor: 'brand',
         icon: 'pi pi-shopping-bag',
         iconBg: 'bg-brand-pink/15 border-brand-pink/30 text-brand-pink',
+        githubUrl: 'https://github.com/ipan140/dashboard-POS',
         description: 'Sistem kasir dan dashboard manajemen transaksi penjualan POS secara real-time dengan frontend responsif Vue.js dan backend cepat berbasis Go.',
         tags: ['Vue.js', 'Go (Golang)', 'REST API', 'POS Engine']
-    },
-    {
-        name: 'Sistem Informasi PPDB Online',
-        type: 'Fullstack (FE + BE)',
-        typeColor: 'brand',
-        icon: 'pi pi-graduation-cap',
-        iconBg: 'bg-indigo-500/15 border-indigo-500/30 text-indigo-500',
-        description: 'Penerimaan Peserta Didik Baru (PPDB) online dengan modul pendaftaran calon siswa, verifikasi berkas digital, dan kalkulasi ranking otomatis.',
-        tags: ['Vue.js', 'TypeScript', 'REST API', 'MySQL']
-    },
-    {
-        name: 'LinkKerjaku - Jobseeker & Recruitment Portal',
-        type: 'Fullstack (FE + BE)',
-        typeColor: 'brand',
-        icon: 'pi pi-briefcase',
-        iconBg: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-500',
-        description: 'Portal karir dan pencarian kerja terintegrasi. Menghubungkan pelamar kerja dengan rekruter via filter karir, resume submission, dan backend FastAPI.',
-        tags: ['TypeScript', 'FastAPI Python', 'PostgreSQL', 'Blade']
-    },
-    {
-        name: 'E-Commerce Platform & Store',
-        type: 'Fullstack (FE + BE)',
-        typeColor: 'brand',
-        icon: 'pi pi-shopping-cart',
-        iconBg: 'bg-amber-500/15 border-amber-500/30 text-amber-500',
-        description: 'Sistem e-commerce toko online dengan frontend responsif Vue.js dan backend microservices berbasis Go untuk pemrosesan order dan katalog cepat.',
-        tags: ['Vue.js', 'Go (Golang)', 'Redis', 'REST API']
-    },
-    {
-        name: 'System Tracking & Telemetry (FastAPI)',
-        type: 'Backend API',
-        typeColor: 'purple',
-        icon: 'pi pi-map-marker',
-        iconBg: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-500',
-        description: 'Backend API pelacakan lokasi dan status logistik real-time dengan asynchronous framework FastAPI Python dan endpoint teroptimasi.',
-        tags: ['Python', 'FastAPI', 'Tracking', 'GeoJSON']
-    },
-    {
-        name: 'GIS Location & Mapping Mobile App',
-        type: 'Mobile & GIS',
-        typeColor: 'blue',
-        icon: 'pi pi-compass',
-        iconBg: 'bg-teal-500/15 border-teal-500/30 text-teal-500',
-        description: 'Aplikasi mobile Geographic Information System (GIS) untuk pemetaan titik koordinat lokasi spasial dan visualisasi peta interaktif.',
-        tags: ['Dart', 'Flutter', 'GIS', 'Mobile Map']
-    },
-    {
-        name: 'Aplikasi Buku Kas Keuangan',
-        type: 'Web Application',
-        typeColor: 'amber',
-        icon: 'pi pi-wallet',
-        iconBg: 'bg-green-500/15 border-green-500/30 text-green-500',
-        description: 'Aplikasi pembukuan kas pemasukan dan pengeluaran keuangan usaha dengan laporan neraca otomatis, grafik arus kas, dan ekspor data.',
-        tags: ['PHP', 'MySQL', 'Cashflow', 'Finance']
     },
     {
         name: 'Sakai Enterprise Admin Dashboard',
@@ -107,8 +107,19 @@ const projects = ref([
         typeColor: 'brand',
         icon: 'pi pi-objects-column',
         iconBg: 'bg-violet-500/15 border-violet-500/30 text-violet-500',
+        githubUrl: 'https://github.com/ipan140/Sakai-laravel',
         description: 'Template dashboard administrasi komprehensif mengintegrasikan PrimeVue Sakai dengan backend Laravel RESTful authentication dan CRUD.',
         tags: ['Vue.js', 'Laravel', 'PrimeVue', 'Admin Panel']
+    },
+    {
+        name: 'Aplikasi Buku Kas Keuangan',
+        type: 'Web Application',
+        typeColor: 'amber',
+        icon: 'pi pi-wallet',
+        iconBg: 'bg-green-500/15 border-green-500/30 text-green-500',
+        githubUrl: 'https://github.com/ipan140/Aplikasi-Kas',
+        description: 'Aplikasi pembukuan kas pemasukan dan pengeluaran keuangan usaha dengan laporan neraca otomatis, grafik arus kas, dan manajemen transaksi.',
+        tags: ['PHP', 'MySQL', 'Cashflow', 'Finance']
     },
     {
         name: 'Top-Up Game Marketplace Multi-Platform',
@@ -116,53 +127,19 @@ const projects = ref([
         typeColor: 'brand',
         icon: 'pi pi-ticket',
         iconBg: 'bg-rose-500/15 border-rose-500/30 text-rose-500',
-        description: 'Platform penjualan voucher game dengan dual-backend Laravel & ASP.NET containerized Docker untuk pemrosesan transaksi otomatis.',
-        tags: ['Laravel', 'ASP.NET', 'Docker', 'Payment API']
+        githubUrl: 'https://github.com/ipan140/Top-up-game',
+        description: 'Platform penjualan voucher game dengan backend Laravel Blade dan integrasi .NET Core untuk pemrosesan transaksi otomatis.',
+        tags: ['Laravel', 'Blade', 'C#', '.NET Core', 'Payment API']
     },
     {
-        name: 'Blog Jurnal & Publikasi Platform',
-        type: 'Fullstack (FE + BE)',
-        typeColor: 'brand',
-        icon: 'pi pi-book',
-        iconBg: 'bg-blue-500/15 border-blue-500/30 text-blue-500',
-        description: 'Platform manajemen publikasi artikel dan jurnal teknis dengan antarmuka baca interaktif Vue.js serta backend content service TypeScript.',
-        tags: ['Vue.js', 'TypeScript', 'Markdown', 'API']
-    },
-    {
-        name: 'Gemini AI Intelligent Chatbot Suite',
-        type: 'AI & Mobile',
+        name: '.NET Enterprise Web API Services',
+        type: 'Backend API',
         typeColor: 'purple',
-        icon: 'pi pi-sparkles',
-        iconBg: 'bg-purple-500/15 border-purple-500/30 text-purple-500',
-        description: 'Asisten percakapan cerdas multi-platform bertenaga Google Gemini AI untuk analisis data percakapan dan asistensi interaktif via Web & Mobile.',
-        tags: ['Python', 'Google Gemini API', 'Mobile', 'AI Agent']
-    },
-    {
-        name: 'GoFarm Mobile App (Capstone Project)',
-        type: 'Mobile & UI/UX',
-        typeColor: 'blue',
-        icon: 'pi pi-mobile',
-        iconBg: 'bg-lime-500/15 border-lime-500/30 text-lime-500',
-        description: 'Solusi mobile agrikultur modern untuk menghubungkan petani lokal langsung ke konsumen. Mencakup riset UI/UX dan implementasi aplikasi mobile.',
-        tags: ['JavaScript', 'React Native', 'Figma', 'UI/UX']
-    },
-    {
-        name: 'Smart Urban Farming RFC Monitoring',
-        type: 'IoT & Web',
-        typeColor: 'green',
-        icon: 'pi pi-wifi',
-        iconBg: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-500',
-        description: 'Sistem monitoring website dan telemetri IoT untuk Smart Urban Farming RFC Telkom University guna memantau nutrisi dan suhu secara real-time.',
-        tags: ['PHP', 'IoT Integration', 'MySQL', 'Hardware']
-    },
-    {
-        name: 'Interactive Vue Dashboard Analytics',
-        type: 'Frontend',
-        typeColor: 'blue',
-        icon: 'pi pi-chart-bar',
-        iconBg: 'bg-sky-500/15 border-sky-500/30 text-sky-500',
-        description: 'Dashboard analitik interaktif berbasis Vue.js dengan data visualisasi metrik performa, pemantauan status, dan tata letak responsif modern.',
-        tags: ['Vue.js', 'Vite', 'Tailwind CSS', 'Chart.js']
+        icon: 'pi pi-database',
+        iconBg: 'bg-blue-500/15 border-blue-500/30 text-blue-500',
+        githubUrl: 'https://github.com/ipan140/test-api-net',
+        description: 'Arsitektur backend Web API enterprise menggunakan C# dan ASP.NET Core dengan Entity Framework, controller endpoint terstandar, dan DTO mapping.',
+        tags: ['C#', '.NET Core', 'ASP.NET', 'Web API', 'REST API']
     },
     {
         name: 'Sistem Ujian Sekolah Online (CBT)',
@@ -170,8 +147,29 @@ const projects = ref([
         typeColor: 'amber',
         icon: 'pi pi-check-square',
         iconBg: 'bg-orange-500/15 border-orange-500/30 text-orange-500',
+        githubUrl: 'https://github.com/ipan140/ujian-sekolah',
         description: 'Platform Computer-Based Testing (CBT) untuk pelaksanaan ujian sekolah secara real-time, manajemen bank soal, dan kalkulasi nilai otomatis.',
         tags: ['PHP', 'MySQL', 'Bootstrap', 'CBT Engine']
+    },
+    {
+        name: 'Go Backend RESTful Clean Architecture',
+        type: 'Backend API',
+        typeColor: 'purple',
+        icon: 'pi pi-code',
+        iconBg: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-500',
+        githubUrl: 'https://github.com/ipan140/belajar-go-backend',
+        description: 'Eksplorasi implementasi clean architecture, middleware security, otentikasi JWT, dan database ORM pada bahasa pemrograman Go (Golang).',
+        tags: ['Go (Golang)', 'REST API', 'JWT', 'GORM', 'Clean Code']
+    },
+    {
+        name: 'Sistem Peminjaman Buku Perpustakaan',
+        type: 'Web Application',
+        typeColor: 'amber',
+        icon: 'pi pi-bookmark',
+        iconBg: 'bg-amber-500/15 border-amber-500/30 text-amber-500',
+        githubUrl: 'https://github.com/ipan140/Peminjaman-buku',
+        description: 'Sistem otomasi perpustakaan untuk katalogisasi buku, pencatatan sirkulasi peminjaman/pengembalian, dan denda keterlambatan.',
+        tags: ['PHP', 'MySQL', 'CRUD', 'Reporting']
     },
     {
         name: 'Sistem Antrean Poliklinik & Faskes',
@@ -179,6 +177,7 @@ const projects = ref([
         typeColor: 'amber',
         icon: 'pi pi-users',
         iconBg: 'bg-red-500/15 border-red-500/30 text-red-500',
+        githubUrl: 'https://github.com/ipan140/Antrian_poliklinik',
         description: 'Aplikasi antrean faskes poliklinik terstruktur dengan sistem kuota per dokter, pemanggilan nomor tiket, dan status pelayanan real-time.',
         tags: ['Laravel', 'Blade', 'MySQL', 'Queue System']
     },
@@ -188,26 +187,9 @@ const projects = ref([
         typeColor: 'blue',
         icon: 'pi pi-globe',
         iconBg: 'bg-blue-500/15 border-blue-500/30 text-blue-500',
+        githubUrl: 'https://github.com/ipan140/Company-profil-pastijadi',
         description: 'Website company profile resmi korporat yang menampilkan portofolio layanan, keunggulan solusi, dan form kontak konsultasi klien.',
         tags: ['Laravel', 'Blade', 'Tailwind CSS', 'SEO']
-    },
-    {
-        name: 'Sistem Peminjaman Buku Perpustakaan',
-        type: 'Web Application',
-        typeColor: 'amber',
-        icon: 'pi pi-bookmark',
-        iconBg: 'bg-amber-500/15 border-amber-500/30 text-amber-500',
-        description: 'Sistem otomasi perpustakaan untuk katalogisasi buku, pencatatan sirkulasi peminjaman/pengembalian, dan denda keterlambatan.',
-        tags: ['PHP', 'MySQL', 'CRUD', 'Reporting']
-    },
-    {
-        name: 'Go Backend RESTful Architecture',
-        type: 'Backend API',
-        typeColor: 'purple',
-        icon: 'pi pi-database',
-        iconBg: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-500',
-        description: 'Eksplorasi implementasi clean architecture, middleware security, otentikasi JWT, dan database ORM pada bahasa Go (Golang).',
-        tags: ['Go (Golang)', 'REST API', 'JWT', 'Gorm']
     },
     {
         name: 'TBN National Hackathon Project',
@@ -215,26 +197,49 @@ const projects = ref([
         typeColor: 'green',
         icon: 'pi pi-bolt',
         iconBg: 'bg-yellow-500/15 border-yellow-500/30 text-yellow-500',
+        githubUrl: 'https://github.com/ipan140/TBN-Hackaton',
         description: 'Proyek inovasi kompetitif yang dirancang dan diimplementasikan dalam batas waktu hackathon guna memecahkan tantangan industri digital.',
-        tags: ['Laravel', 'UI/UX', 'Hackathon']
+        tags: ['Laravel', 'Blade', 'UI/UX', 'Hackathon']
     },
     {
-        name: 'Interactive Visual Comic Engine',
+        name: 'Interactive Visual Comic Engine (Ren\'Py)',
         type: 'Game Dev',
         typeColor: 'purple',
         icon: 'pi pi-video',
         iconBg: 'bg-purple-500/15 border-purple-500/30 text-purple-500',
+        githubUrl: 'https://github.com/ipan140/visual-comic-renpy',
         description: 'Visual novel dan komik interaktif bercabang dengan alur narasi dinamis berbasis mesin Ren\'Py dan scripting Python.',
-        tags: ['Ren\'Py', 'Python', 'Interactive Story']
+        tags: ['Ren\'Py', 'Python', 'Game Engine', 'Interactive Story']
     },
     {
-        name: 'Internship Maxy Academy UI/UX Study',
-        type: 'UI/UX Research',
+        name: 'GoFarm Mobile App (Capstone Project)',
+        type: 'Mobile & UI/UX',
         typeColor: 'blue',
-        icon: 'pi pi-palette',
-        iconBg: 'bg-pink-500/15 border-pink-500/30 text-pink-500',
-        description: 'Program studi independen MSIB batch 6 berfokus pada riset pengguna, perancangan design system, wireframing, dan usability testing.',
-        tags: ['Figma', 'UI/UX Design', 'Design Thinking']
+        icon: 'pi pi-mobile',
+        iconBg: 'bg-lime-500/15 border-lime-500/30 text-lime-500',
+        githubUrl: 'https://github.com/ipan140/Go-farm-mobile',
+        description: 'Solusi mobile agrikultur modern untuk menghubungkan petani lokal langsung ke konsumen. Mencakup riset UI/UX dan implementasi React Native.',
+        tags: ['JavaScript', 'React Native', 'Figma', 'UI/UX']
+    },
+    {
+        name: 'Smart Urban Farming RFC Telemetry & Monitoring',
+        type: 'IoT & Web',
+        typeColor: 'green',
+        icon: 'pi pi-wifi',
+        iconBg: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-500',
+        githubUrl: 'https://github.com/ipan140/RFC-CODE',
+        description: 'Sistem monitoring website dan telemetri IoT untuk Smart Urban Farming RFC Telkom University guna memantau nutrisi dan suhu secara real-time.',
+        tags: ['PHP', 'IoT Integration', 'MySQL', 'Hardware Telemetry']
+    },
+    {
+        name: 'Interactive Vue Dashboard Analytics & Testing',
+        type: 'Frontend',
+        typeColor: 'blue',
+        icon: 'pi pi-chart-bar',
+        iconBg: 'bg-sky-500/15 border-sky-500/30 text-sky-500',
+        githubUrl: 'https://github.com/ipan140/dashboard-test-vue',
+        description: 'Dashboard analitik interaktif berbasis Vue.js dengan data visualisasi metrik performa, pemantauan status, dan tata letak responsif modern.',
+        tags: ['Vue.js', 'Vite', 'Tailwind CSS', 'Chart Analytics']
     },
     {
         name: 'Python Weather & Utilities Suite',
@@ -242,8 +247,79 @@ const projects = ref([
         typeColor: 'amber',
         icon: 'pi pi-cloud',
         iconBg: 'bg-blue-500/15 border-blue-500/30 text-blue-500',
+        githubUrl: 'https://github.com/ipan140/aplikasi-weather-dan-sebagainya',
         description: 'Rangkaian aplikasi utilitas harian berbasis Python yang menyajikan prakiraan cuaca real-time dan kalkulator kegiatan terintegrasi.',
-        tags: ['Python', 'Weather API', 'Tkinter / GUI']
+        tags: ['Python', 'Weather API', 'Tkinter', 'Desktop App']
+    },
+    {
+        name: 'Arcade & Logic Mini Game Suite (Python)',
+        type: 'Game Dev & Logic',
+        typeColor: 'purple',
+        icon: 'pi pi-play',
+        iconBg: 'bg-rose-500/15 border-rose-500/30 text-rose-500',
+        githubUrl: 'https://github.com/ipan140/Game-sederhana-python',
+        description: 'Koleksi minigame interaktif dan simulasi logika arcade berbasis bahasa Python dengan struktur event-driven dan loop permainan.',
+        tags: ['Python', 'Game Loop', 'Algorithm', 'Arcade']
+    },
+    {
+        name: 'Cloud Computing & Virtualization Architecture',
+        type: 'Cloud & System',
+        typeColor: 'purple',
+        icon: 'pi pi-cloud-upload',
+        iconBg: 'bg-blue-500/15 border-blue-500/30 text-blue-500',
+        githubUrl: 'https://github.com/ipan140/Komputasi_awan_1',
+        description: 'Implementasi arsitektur komputasi awan, virtualisasi server, dan pengujian throughput jaringan berbasis server backend terdistribusi.',
+        tags: ['PHP', 'Cloud Architecture', 'Networking', 'Virtualization']
+    },
+    {
+        name: 'Responsive Framework & Web Component Clone',
+        type: 'Frontend',
+        typeColor: 'blue',
+        icon: 'pi pi-palette',
+        iconBg: 'bg-indigo-500/15 border-indigo-500/30 text-indigo-500',
+        githubUrl: 'https://github.com/ipan140/bootstrap-clone',
+        description: 'Eksplorasi rancang bangun sistem grid responsif, flexbox utility classes, dan komponen UI modern menyerupai standar Bootstrap.',
+        tags: ['HTML5', 'CSS3', 'Grid System', 'Responsive UI']
+    },
+    {
+        name: 'Tugas Besar Desain Web & Styling Eksplorasi',
+        type: 'Frontend',
+        typeColor: 'blue',
+        icon: 'pi pi-desktop',
+        iconBg: 'bg-teal-500/15 border-teal-500/30 text-teal-500',
+        githubUrl: 'https://github.com/ipan140/tubes',
+        description: 'Proyek eksplorasi styling CSS murni, responsive layout, typography, dan micro-interaction untuk pengalaman antarmuka web modern.',
+        tags: ['CSS3', 'HTML5', 'Web Design', 'Typography']
+    },
+    {
+        name: 'Personal Portfolio & Interactive CV (Vue 3 + Vite)',
+        type: 'Frontend',
+        typeColor: 'brand',
+        icon: 'pi pi-id-card',
+        iconBg: 'bg-brand-pink/15 border-brand-pink/30 text-brand-pink',
+        githubUrl: 'https://github.com/ipan140/Portofolio-vue',
+        description: 'Website portofolio interaktif dan CV digital bertenaga Vue 3, Vite, Tailwind CSS, PrimeVue, dan live GitHub API telemetry.',
+        tags: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Vite', 'PrimeVue']
+    },
+    {
+        name: 'Sistem Informasi PPDB Online',
+        type: 'Fullstack (FE + BE)',
+        typeColor: 'brand',
+        icon: 'pi pi-graduation-cap',
+        iconBg: 'bg-indigo-500/15 border-indigo-500/30 text-indigo-500',
+        githubUrl: 'https://github.com/ipan140',
+        description: 'Penerimaan Peserta Didik Baru (PPDB) online dengan modul pendaftaran calon siswa, verifikasi berkas digital, dan kalkulasi ranking otomatis.',
+        tags: ['Vue.js', 'TypeScript', 'REST API', 'MySQL']
+    },
+    {
+        name: 'Sistem Pengajuan Surat RT/RW',
+        type: 'Fullstack (FE + BE)',
+        typeColor: 'brand',
+        icon: 'pi pi-building',
+        iconBg: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-500',
+        githubUrl: 'https://github.com/ipan140',
+        description: 'Platform administrasi mandiri warga RT/RW terpadu. Menggabungkan frontend Astro modern yang cepat dan backend REST API TypeScript yang scalable.',
+        tags: ['Astro', 'TypeScript', 'Tailwind CSS', 'REST API']
     }
 ]);
 
@@ -313,14 +389,26 @@ const filteredProjects = computed(() => {
 
                 <!-- Content Area -->
                 <div class="flex flex-col justify-center gap-1.5 flex-1 min-w-0 pr-1">
-                    <!-- Title & Type Badge: Di mobile badge turun ke bawah judul agar tidak terpotong -->
+                    <!-- Title & Type Badge -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between items-start gap-1 sm:gap-2 min-w-0">
-                        <h4
-                            class="text-[12px] sm:text-[13px] font-bold text-text-main group-hover:text-brand-pink transition-colors leading-snug flex-1 min-w-0"
-                            :title="item.name"
-                        >
-                            {{ item.name }}
-                        </h4>
+                        <div class="flex items-center gap-2 min-w-0 flex-1">
+                            <h4
+                                class="text-[12px] sm:text-[13px] font-bold text-text-main group-hover:text-brand-pink transition-colors leading-snug truncate"
+                                :title="item.name"
+                            >
+                                {{ item.name }}
+                            </h4>
+                            <a
+                                v-if="item.githubUrl"
+                                :href="item.githubUrl"
+                                target="_blank"
+                                class="text-text-muted hover:text-brand-pink transition-colors shrink-0 p-0.5"
+                                :title="'Buka repository ' + item.name"
+                            >
+                                <i class="pi pi-external-link text-[10px]"></i>
+                            </a>
+                        </div>
+
                         <span
                             :class="[
                                 'text-[7.5px] sm:text-[8px] font-semibold px-2 py-0.5 rounded-full shrink-0 uppercase tracking-wider whitespace-nowrap',
@@ -331,7 +419,8 @@ const filteredProjects = computed(() => {
                                 'bg-amber-500/15 text-amber-500'
                             ]"
                         >
-                            {{ item.type }}
+                            <span class="sm:hidden">{{ formatMobileType(item.type) }}</span>
+                            <span class="hidden sm:inline">{{ item.type }}</span>
                         </span>
                     </div>
 
