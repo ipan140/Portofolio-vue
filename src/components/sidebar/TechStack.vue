@@ -14,7 +14,7 @@ import {
     SiNestjs, SiDocker, SiJira, SiJenkins, SiPostman,
     SiDotnet, SiCsharp, SiAstro, SiDjango, SiFastapi,
     SiTailwindcss, SiPhp, SiMongodb, SiRedis, SiRabbitmq,
-    SiAnthropic
+    SiAnthropic, SiSupabase
 } from 'vue-icons-plus/si';
 
 import { TbBrandReactNative, TbSparkles } from 'vue-icons-plus/tb';
@@ -59,6 +59,7 @@ const skills: Skill[] = [
     { name: 'Redis', icon: markRaw(SiRedis) },
     { name: 'RabbitMQ', icon: markRaw(SiRabbitmq) },
     { name: 'Firebase', icon: markRaw(SiFirebase) },
+    { name: 'Supabase', icon: markRaw(SiSupabase) },
 
     // Tools & AI
     { name: 'Claude', icon: markRaw(SiAnthropic) },

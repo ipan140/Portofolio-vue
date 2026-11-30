@@ -22,14 +22,14 @@ const formatMobileType = (type) => {
 // Data projects: Diangkat langsung dari seluruh repositori nyata GitHub @ipan140 (FE & BE terpadu)
 const projects = ref([
     {
-        name: 'ArtCraft Suite — AI Skills & Design Hub',
+        name: 'ArtCraft Suite — AI Skills & CLI Hub (NPM)',
         type: 'Developer Tools & AI',
         typeColor: 'purple',
-        icon: 'pi pi-sparkles',
+        icon: 'pi pi-box',
         iconBg: 'bg-purple-500/15 border-purple-500/30 text-purple-500',
         githubUrl: 'https://github.com/ipan140/Artcraft-skill',
-        description: 'Suite perkakas AI skills & CLI developer hub berbasis TypeScript dan Node.js untuk otomasi workflow, design scaffolding, dan manajemen skill arsitektural.',
-        tags: ['TypeScript', 'CLI Tool', 'AI Skills', 'Node.js', 'Automation']
+        description: 'Suite perkakas AI skills & CLI developer hub (npx artcraft-skill) berbasis TypeScript dan Node.js untuk otomasi workflow, design scaffolding, dan manajemen skill arsitektural.',
+        tags: ['TypeScript', 'NPM Package', 'CLI Tool', 'AI Skills', 'Node.js']
     },
     {
         name: 'UltraFast Link Shortener & Telemetry Engine',
@@ -337,7 +337,7 @@ const filteredProjects = computed(() => {
 
 <template>
     <div
-        class="bg-surface-card dark:bg-surface-card-dark rounded-xl p-3.5 sm:p-5 border border-surface-border dark:border-surface-border-dark transition-colors"
+        class="bg-surface-card dark:bg-surface-card-dark rounded-xl p-3.5 sm:p-5 border border-surface-border dark:border-surface-border-dark transition-colors overflow-hidden w-full min-w-0"
     >
         <!-- Header -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-4 sm:mb-5">
@@ -367,51 +367,52 @@ const filteredProjects = computed(() => {
 
         <!-- Clean, Responsive Scrollable Projects List -->
         <div
-            class="border border-surface-border dark:border-surface-border-dark rounded-xl max-h-[460px] overflow-y-auto overflow-x-hidden custom-scroll divide-y divide-surface-border dark:divide-surface-border-dark bg-white/20 dark:bg-white/[0.01]"
+            class="border border-surface-border dark:border-surface-border-dark rounded-xl max-h-[460px] overflow-y-auto overflow-x-hidden custom-scroll divide-y divide-surface-border dark:divide-surface-border-dark bg-white/20 dark:bg-white/[0.01] w-full"
         >
             <div
                 v-for="(item, index) in filteredProjects"
                 :key="item.name"
                 :class="[
-                    'group flex items-start sm:items-center gap-2.5 sm:gap-3.5 p-3 sm:p-3.5 transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.04]',
+                    'group flex items-start sm:items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.04] w-full min-w-0',
                     { 'bg-surface-bg/40 dark:bg-white/[0.02]': index % 2 === 1 }
                 ]"
             >
                 <!-- Lightweight Theme-Colored Icon Box -->
                 <div
                     :class="[
-                        'w-10 h-10 sm:w-14 sm:h-14 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 group-hover:scale-105 shadow-2xs mt-0.5 sm:mt-0',
+                        'w-9 h-9 sm:w-14 sm:h-14 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 group-hover:scale-105 shadow-2xs mt-0.5 sm:mt-0',
                         item.iconBg
                     ]"
                 >
-                    <i :class="[item.icon, 'text-[17px] sm:text-[22px]']"></i>
+                    <i :class="[item.icon, 'text-[15px] sm:text-[22px]']"></i>
                 </div>
 
                 <!-- Content Area -->
-                <div class="flex flex-col justify-center gap-1.5 flex-1 min-w-0 pr-1">
+                <div class="flex flex-col justify-center gap-1 sm:gap-1.5 flex-1 min-w-0">
                     <!-- Title & Type Badge -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between items-start gap-1 sm:gap-2 min-w-0">
-                        <div class="flex items-center gap-2 min-w-0 flex-1">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between items-start gap-1 sm:gap-2 w-full min-w-0">
+                        <div class="min-w-0 w-full sm:flex-1">
                             <h4
-                                class="text-[12px] sm:text-[13px] font-bold text-text-main group-hover:text-brand-pink transition-colors leading-snug truncate"
+                                class="text-[12px] sm:text-[13px] font-bold text-text-main group-hover:text-brand-pink transition-colors leading-snug break-words whitespace-normal"
                                 :title="item.name"
                             >
-                                {{ item.name }}
+                                <span>{{ item.name }}</span>
+                                <a
+                                    v-if="item.githubUrl"
+                                    :href="item.githubUrl"
+                                    target="_blank"
+                                    class="inline-flex items-center text-text-muted hover:text-brand-pink transition-colors ml-1.5 p-0.5 align-middle"
+                                    :title="'Buka repository ' + item.name"
+                                    @click.stop
+                                >
+                                    <i class="pi pi-external-link text-[10px]"></i>
+                                </a>
                             </h4>
-                            <a
-                                v-if="item.githubUrl"
-                                :href="item.githubUrl"
-                                target="_blank"
-                                class="text-text-muted hover:text-brand-pink transition-colors shrink-0 p-0.5"
-                                :title="'Buka repository ' + item.name"
-                            >
-                                <i class="pi pi-external-link text-[10px]"></i>
-                            </a>
                         </div>
 
                         <span
                             :class="[
-                                'text-[7.5px] sm:text-[8px] font-semibold px-2 py-0.5 rounded-full shrink-0 uppercase tracking-wider whitespace-nowrap',
+                                'text-[7.5px] sm:text-[8px] font-semibold px-2 py-0.5 rounded-full shrink-0 uppercase tracking-wider whitespace-nowrap mt-0.5 sm:mt-0',
                                 item.typeColor === 'brand' ? 'bg-brand-pink/15 text-brand-pink' :
                                 item.typeColor === 'blue' ? 'bg-blue-500/15 text-blue-500' :
                                 item.typeColor === 'green' ? 'bg-emerald-500/15 text-emerald-500' :
@@ -425,7 +426,7 @@ const filteredProjects = computed(() => {
                     </div>
 
                     <!-- Description -->
-                    <p class="text-[9.5px] sm:text-[10.5px] text-text-muted line-clamp-2 leading-relaxed">
+                    <p class="text-[9.5px] sm:text-[10.5px] text-text-muted line-clamp-2 leading-relaxed break-words">
                         {{ item.description }}
                     </p>
 
