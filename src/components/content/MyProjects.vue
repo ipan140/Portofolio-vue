@@ -22,6 +22,46 @@ const formatMobileType = (type) => {
 // Data projects: Diangkat langsung dari seluruh repositori nyata GitHub @ipan140 (FE & BE terpadu)
 const projects = ref([
     {
+        name: 'Media Server — Personal Cloud Storage & Media Engine',
+        type: 'Backend',
+        typeColor: 'amber',
+        icon: 'pi pi-cloud-upload',
+        iconBg: 'bg-orange-500/15 border-orange-500/30 text-orange-500',
+        githubUrl: 'https://github.com/ipan140/media-server',
+        description: 'Personal cloud storage & media management backend berbasis Rust (Axum), PostgreSQL (SQLx), WebSocket, OpenAPI, chunked upload, PDF merge/split, dan integrasi Midtrans.',
+        tags: ['Rust', 'Axum', 'PostgreSQL', 'SQLx', 'WebSocket', 'Midtrans']
+    },
+    {
+        name: 'Browser Tester — Automated Testing & Synthetic Monitoring',
+        type: 'Backend & Automation',
+        typeColor: 'amber',
+        icon: 'pi pi-globe',
+        iconBg: 'bg-orange-500/15 border-orange-500/30 text-orange-500',
+        githubUrl: 'https://github.com/ipan140/Browser-Tester',
+        description: 'Aplikasi Automated Browser Testing & Synthetic Monitoring berbasis Rust + Axum, SQLx (PostgreSQL), Redis, dan thirtyfour (W3C WebDriver) dengan arsitektur Modular DDD.',
+        tags: ['Rust', 'Axum', 'PostgreSQL', 'Redis', 'WebDriver', 'Docker']
+    },
+    {
+        name: 'Omnichannel Sync — Multi-Marketplace Engine',
+        type: 'Backend',
+        typeColor: 'blue',
+        icon: 'pi pi-sync',
+        iconBg: 'bg-blue-500/15 border-blue-500/30 text-blue-500',
+        githubUrl: 'https://github.com/ipan140/BE-omnichannel-sync',
+        description: 'Backend API sinkronisasi stok, harga, dan pesanan multi-marketplace (Shopee, TikTok Shop, Lazada) menggunakan Bun, Elysia, Prisma 7, PostgreSQL, serta enkripsi AES-256-GCM.',
+        tags: ['Bun', 'Elysia', 'TypeScript', 'Prisma 7', 'PostgreSQL', 'OpenAPI']
+    },
+    {
+        name: 'Finance Tracker API — Modular Monolith',
+        type: 'Backend',
+        typeColor: 'green',
+        icon: 'pi pi-wallet',
+        iconBg: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-500',
+        githubUrl: 'https://github.com/ipan140/BE-finance-tracker',
+        description: 'Backend Modular Monolith Clean Layered (N-Tier) untuk manajemen keuangan, anggaran, portofolio aset, & webhook mutasi menggunakan Bun, Elysia, Prisma, dan PostgreSQL.',
+        tags: ['Bun', 'Elysia', 'TypeScript', 'Prisma', 'PostgreSQL', 'Cron']
+    },
+    {
         name: 'ArtCraft Suite — AI Skills & CLI Hub (NPM)',
         type: 'Developer Tools & AI',
         typeColor: 'purple',
@@ -307,9 +347,8 @@ const projects = ref([
         typeColor: 'brand',
         icon: 'pi pi-graduation-cap',
         iconBg: 'bg-indigo-500/15 border-indigo-500/30 text-indigo-500',
-        githubUrl: 'https://github.com/ipan140',
         description: 'Penerimaan Peserta Didik Baru (PPDB) online dengan modul pendaftaran calon siswa, verifikasi berkas digital, dan kalkulasi ranking otomatis.',
-        tags: ['Vue.js', 'TypeScript', 'REST API', 'MySQL']
+        tags: ['Vue.js', 'TypeScript', 'REST API', 'MySQL', 'Private Repo']
     },
     {
         name: 'Sistem Pengajuan Surat RT/RW',
@@ -317,9 +356,8 @@ const projects = ref([
         typeColor: 'brand',
         icon: 'pi pi-building',
         iconBg: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-500',
-        githubUrl: 'https://github.com/ipan140',
         description: 'Platform administrasi mandiri warga RT/RW terpadu. Menggabungkan frontend Astro modern yang cepat dan backend REST API TypeScript yang scalable.',
-        tags: ['Astro', 'TypeScript', 'Tailwind CSS', 'REST API']
+        tags: ['Astro', 'TypeScript', 'Tailwind CSS', 'REST API', 'Private Repo']
     }
 ]);
 
