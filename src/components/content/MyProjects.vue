@@ -22,6 +22,36 @@ const formatMobileType = (type) => {
 // Data projects: Diangkat langsung dari seluruh repositori nyata GitHub @ipan140 (FE & BE terpadu)
 const projects = ref([
     {
+        name: 'Clipper Studio — AI Video Repurposing & Clipping Engine',
+        type: 'Fullstack (FE + BE)',
+        typeColor: 'brand',
+        icon: 'pi pi-video',
+        iconBg: 'bg-brand-pink/15 border-brand-pink/30 text-brand-pink',
+        githubUrl: 'https://github.com/ipan140/Fe-Vidio-cliper',
+        description: 'Platform AI Video Repurposing yang mengubah video panjang menjadi klip vertikal (9:16, 4:5, 1:1) dengan multi-provider AI, FFmpeg, frontend TypeScript, dan backend Go (Echo, PostgreSQL, Redis, RabbitMQ).',
+        tags: ['TypeScript', 'Go (Golang)', 'Echo v4', 'PostgreSQL', 'Redis', 'RabbitMQ', 'FFmpeg']
+    },
+    {
+        name: 'Scraper Rust — Modular WebDriver Scraper Engine',
+        type: 'Backend & Automation',
+        typeColor: 'amber',
+        icon: 'pi pi-bolt',
+        iconBg: 'bg-orange-500/15 border-orange-500/30 text-orange-500',
+        githubUrl: 'https://github.com/ipan140/Scraping-rust',
+        description: 'Web scraper modular berbasis Rust dan WebDriver (thirtyfour) dengan konfigurasi YAML, isolasi error per kategori, screenshot otomatis, Docker, serta ekspor JSON, JSONL, dan CSV.',
+        tags: ['Rust', 'WebDriver', 'thirtyfour', 'YAML', 'Docker', 'CLI']
+    },
+    {
+        name: 'Testron Studio (Browser Tester) — Automated Browser & API Testing',
+        type: 'Fullstack (FE + BE)',
+        typeColor: 'brand',
+        icon: 'pi pi-globe',
+        iconBg: 'bg-orange-500/15 border-orange-500/30 text-orange-500',
+        githubUrl: 'https://github.com/ipan140/Fe-Browser-Tester',
+        description: 'Platform Automated Browser & API Testing (Testron Studio) dengan frontend Astro + Tailwind CSS serta backend Rust + Axum, SQLx (PostgreSQL), Redis, dan thirtyfour (W3C WebDriver).',
+        tags: ['Astro', 'Tailwind CSS', 'Rust', 'Axum', 'PostgreSQL', 'Redis', 'WebDriver']
+    },
+    {
         name: 'Media Server — Personal Cloud Storage & Media Engine',
         type: 'Backend',
         typeColor: 'amber',
@@ -30,16 +60,6 @@ const projects = ref([
         githubUrl: 'https://github.com/ipan140/media-server',
         description: 'Personal cloud storage & media management backend berbasis Rust (Axum), PostgreSQL (SQLx), WebSocket, OpenAPI, chunked upload, PDF merge/split, dan integrasi Midtrans.',
         tags: ['Rust', 'Axum', 'PostgreSQL', 'SQLx', 'WebSocket', 'Midtrans']
-    },
-    {
-        name: 'Browser Tester — Automated Testing & Synthetic Monitoring',
-        type: 'Backend & Automation',
-        typeColor: 'amber',
-        icon: 'pi pi-globe',
-        iconBg: 'bg-orange-500/15 border-orange-500/30 text-orange-500',
-        githubUrl: 'https://github.com/ipan140/Browser-Tester',
-        description: 'Aplikasi Automated Browser Testing & Synthetic Monitoring berbasis Rust + Axum, SQLx (PostgreSQL), Redis, dan thirtyfour (W3C WebDriver) dengan arsitektur Modular DDD.',
-        tags: ['Rust', 'Axum', 'PostgreSQL', 'Redis', 'WebDriver', 'Docker']
     },
     {
         name: 'Omnichannel Sync — Multi-Marketplace Engine',
