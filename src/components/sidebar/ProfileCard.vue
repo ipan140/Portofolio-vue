@@ -65,6 +65,26 @@ const downloadCV = async () => {
             </div>
         </button>
 
+        <a
+            href="https://portofolio-ivano-rossi-sugiyanto.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full no-underline mt-2.5"
+        >
+            <div class="group flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-surface-border dark:border-surface-border-dark hover:border-brand-pink/50 hover:bg-brand-pink/5 transition-all duration-300">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-pink/10 flex items-center justify-center group-hover:bg-brand-pink transition-colors">
+                        <i class="pi pi-globe text-brand-pink group-hover:text-white text-[14px]"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-[10px] font-bold text-text-main m-0">Portfolio Showcase</p>
+                        <p class="text-[8px] text-text-muted m-0 uppercase tracking-wider">Visit Website</p>
+                    </div>
+                </div>
+                <i class="pi pi-external-link text-text-muted group-hover:text-brand-pink text-[12px] pr-1"></i>
+            </div>
+        </a>
+
         <hr class="my-4 border-surface-border dark:border-surface-border-dark">
 
         <div class="text-left space-y-2.5">
