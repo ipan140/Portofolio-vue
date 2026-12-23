@@ -23,7 +23,7 @@
                 </div>
 
                 <div class="flex flex-col gap-0.5">
-                    <span class="text-[9px] text-brand-pink font-bold tracking-wide uppercase">Jun 2026 – Mei 2027 · 1 thn</span>
+                    <span class="text-[9px] text-brand-pink font-bold tracking-wide uppercase">Jun 2026 – Feb 2027 · 9 bln</span>
                     <h4 class="text-[10px] font-bold text-text-main">Junior Software Developer</h4>
                     <p class="text-[9px] text-text-muted leading-relaxed">CEBES Indonesia · Kontrak</p>
                     <p class="text-[9px] text-text-muted leading-relaxed">The Samator Building 09th Floor, Unit-17 Raya
