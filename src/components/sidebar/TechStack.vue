@@ -14,10 +14,11 @@ import {
     SiNestjs, SiDocker, SiJira, SiJenkins, SiPostman,
     SiDotnet, SiCsharp, SiAstro, SiDjango, SiFastapi,
     SiTailwindcss, SiPhp, SiMongodb, SiRedis, SiRabbitmq,
-    SiAnthropic, SiSupabase, SiRust, SiBun, SiPrisma, SiSwagger
+    SiAnthropic, SiSupabase, SiRust, SiBun, SiPrisma, SiSwagger,
+    SiVite, SiFfmpeg, SiMqtt, SiOpenapiinitiative, SiGooglegemini
 } from 'vue-icons-plus/si';
 
-import { TbBrandReactNative, TbSparkles } from 'vue-icons-plus/tb';
+import { TbBrandReactNative, TbSparkles, TbBolt } from 'vue-icons-plus/tb';
 import { VscCode } from 'vue-icons-plus/vsc';
 
 interface Skill {
@@ -32,6 +33,8 @@ const skills: Skill[] = [
     { name: 'React', icon: markRaw(DiReact) },
     { name: 'React Native', icon: markRaw(TbBrandReactNative) },
     { name: 'Vue.js', icon: markRaw(SiVuedotjs) },
+    { name: 'PrimeVue', icon: markRaw(SiVuedotjs) },
+    { name: 'Vite', icon: markRaw(SiVite) },
     { name: 'Next.js', icon: markRaw(SiNextdotjs) },
     { name: 'Astro', icon: markRaw(SiAstro) },
     { name: 'HTML5', icon: markRaw(DiHtml5) },
@@ -51,8 +54,11 @@ const skills: Skill[] = [
     { name: 'Django', icon: markRaw(SiDjango) },
     { name: 'FastAPI', icon: markRaw(SiFastapi) },
     { name: 'Go', icon: markRaw(DiGo) },
+    { name: 'Echo', icon: markRaw(DiGo) },
     { name: 'Rust', icon: markRaw(SiRust) },
+    { name: 'Axum', icon: markRaw(SiRust) },
     { name: 'Bun', icon: markRaw(SiBun) },
+    { name: 'ElysiaJS', icon: markRaw(TbBolt) },
     { name: 'Prisma', icon: markRaw(SiPrisma) },
     { name: '.NET', icon: markRaw(SiDotnet) },
     { name: 'C#', icon: markRaw(SiCsharp) },
@@ -66,6 +72,7 @@ const skills: Skill[] = [
 
     // Tools & AI
     { name: 'Claude', icon: markRaw(SiAnthropic) },
+    { name: 'Gemini AI', icon: markRaw(SiGooglegemini) },
     { name: 'Antigravity', icon: markRaw(TbSparkles) },
     { name: 'OpenCode', icon: markRaw(VscCode) },
     { name: 'Docker', icon: markRaw(SiDocker) },
@@ -73,6 +80,9 @@ const skills: Skill[] = [
     { name: 'Jenkins', icon: markRaw(SiJenkins) },
     { name: 'Postman', icon: markRaw(SiPostman) },
     { name: 'Swagger', icon: markRaw(SiSwagger) },
+    { name: 'OpenAPI', icon: markRaw(SiOpenapiinitiative) },
+    { name: 'MQTT', icon: markRaw(SiMqtt) },
+    { name: 'FFmpeg', icon: markRaw(SiFfmpeg) },
     { name: 'Jira', icon: markRaw(SiJira) },
     { name: 'Trello', icon: markRaw(DiTrello) },
     { name: 'Slack', icon: markRaw(SiSlack) },
