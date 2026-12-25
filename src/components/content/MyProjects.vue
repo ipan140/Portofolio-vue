@@ -22,6 +22,33 @@ const formatMobileType = (type) => {
 // Data projects: Diangkat langsung dari seluruh repositori nyata GitHub @ipan140 (FE & BE terpadu)
 const projects = ref([
     {
+        name: 'UHS Urban Service',
+        type: 'Fullstack (FE + BE)',
+        typeColor: 'brand',
+        icon: 'pi pi-building',
+        iconBg: 'bg-brand-pink/15 border-brand-pink/30 text-brand-pink',
+        description: 'Platform layanan perkotaan (UHS Urban Service) dengan antarmuka web modern berbasis Vue.js dan Tailwind CSS, backend REST API menggunakan C# .NET, database PostgreSQL, serta dokumentasi API interaktif dengan Swagger.',
+        tags: ['Tailwind CSS', 'Vue.js', 'C#', '.NET', 'PostgreSQL', 'Swagger']
+    },
+    {
+        name: 'MPM Nest',
+        type: 'Fullstack (FE + BE)',
+        typeColor: 'brand',
+        icon: 'pi pi-objects-column',
+        iconBg: 'bg-indigo-500/15 border-indigo-500/30 text-indigo-500',
+        description: 'Sistem manajemen terintegrasi MPM Nest dengan frontend responsif Vue.js & Tailwind CSS, backend enterprise C# .NET, basis data PostgreSQL, dan dokumentasi endpoint Swagger.',
+        tags: ['Tailwind CSS', 'Vue.js', 'C#', '.NET', 'PostgreSQL', 'Swagger']
+    },
+    {
+        name: 'MPM LMS',
+        type: 'Fullstack (FE + BE)',
+        typeColor: 'brand',
+        icon: 'pi pi-graduation-cap',
+        iconBg: 'bg-blue-500/15 border-blue-500/30 text-blue-500',
+        description: 'Learning Management System (LMS) untuk MPM yang dibangun dengan Vue.js dan Tailwind CSS di sisi frontend, backend C# .NET yang terstruktur, database PostgreSQL, serta integrasi Swagger API docs.',
+        tags: ['Tailwind CSS', 'Vue.js', 'C#', '.NET', 'PostgreSQL', 'Swagger']
+    },
+    {
         name: 'Clipper Studio — AI Video Repurposing & Clipping Engine',
         type: 'Fullstack (FE + BE)',
         typeColor: 'brand',
@@ -362,13 +389,50 @@ const projects = ref([
         tags: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Vite', 'PrimeVue']
     },
     {
-        name: 'Sistem Informasi PPDB Online',
+        name: 'Career — Jobseeker Platform',
         type: 'Fullstack (FE + BE)',
         typeColor: 'brand',
-        icon: 'pi pi-graduation-cap',
-        iconBg: 'bg-indigo-500/15 border-indigo-500/30 text-indigo-500',
-        description: 'Penerimaan Peserta Didik Baru (PPDB) online dengan modul pendaftaran calon siswa, verifikasi berkas digital, dan kalkulasi ranking otomatis.',
-        tags: ['Vue.js', 'TypeScript', 'REST API', 'MySQL', 'Private Repo']
+        icon: 'pi pi-briefcase',
+        iconBg: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-500',
+        githubUrl: 'https://github.com/ipan140/FE-jobseeker',
+        description: 'Website pencarian kerja dan portal karir mandiri (Career / Jobseeker) yang memudahkan pelamar menemukan lowongan, mengelola profil, serta melamar pekerjaan secara online.',
+        tags: ['TypeScript', 'FastAPI', 'PostgreSQL', 'REST API']
+    },
+    {
+        name: 'Blog Jurnal & Publikasi Platform',
+        type: 'Fullstack (FE + BE)',
+        typeColor: 'brand',
+        icon: 'pi pi-book',
+        iconBg: 'bg-blue-500/15 border-blue-500/30 text-blue-500',
+        description: 'Platform manajemen publikasi artikel dan jurnal teknis dengan antarmuka baca interaktif Vue.js serta backend content service TypeScript.',
+        tags: ['Vue.js', 'TypeScript', 'Markdown', 'REST API']
+    },
+    {
+        name: 'E-Commerce Platform & Store',
+        type: 'Fullstack (FE + BE)',
+        typeColor: 'brand',
+        icon: 'pi pi-shopping-cart',
+        iconBg: 'bg-amber-500/15 border-amber-500/30 text-amber-500',
+        description: 'Sistem e-commerce toko online dengan frontend responsif Vue.js dan backend microservices berbasis Go untuk pemrosesan order dan katalog cepat.',
+        tags: ['Vue.js', 'Go (Golang)', 'Redis', 'REST API']
+    },
+    {
+        name: 'Gemini AI Chatbot (Python)',
+        type: 'AI & Web',
+        typeColor: 'purple',
+        icon: 'pi pi-sparkles',
+        iconBg: 'bg-purple-500/15 border-purple-500/30 text-purple-500',
+        description: 'Asisten percakapan cerdas berbasis web bertenaga Google Gemini AI dan Python untuk tanya jawab interaktif dan analisis teks.',
+        tags: ['Python', 'Google Gemini API', 'AI Agent']
+    },
+    {
+        name: 'Gemini AI Chatbot Mobile',
+        type: 'AI & Mobile',
+        typeColor: 'purple',
+        icon: 'pi pi-mobile',
+        iconBg: 'bg-violet-500/15 border-violet-500/30 text-violet-500',
+        description: 'Aplikasi mobile asisten percakapan AI terintegrasi dengan Google Gemini API untuk pengalaman chat cepat di perangkat mobile.',
+        tags: ['Mobile', 'Google Gemini API', 'AI Agent']
     },
     {
         name: 'Sistem Pengajuan Surat RT/RW',

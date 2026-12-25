@@ -14,7 +14,7 @@ import {
     SiNestjs, SiDocker, SiJira, SiJenkins, SiPostman,
     SiDotnet, SiCsharp, SiAstro, SiDjango, SiFastapi,
     SiTailwindcss, SiPhp, SiMongodb, SiRedis, SiRabbitmq,
-    SiAnthropic, SiSupabase
+    SiAnthropic, SiSupabase, SiRust, SiBun, SiPrisma, SiSwagger
 } from 'vue-icons-plus/si';
 
 import { TbBrandReactNative, TbSparkles } from 'vue-icons-plus/tb';
@@ -51,6 +51,9 @@ const skills: Skill[] = [
     { name: 'Django', icon: markRaw(SiDjango) },
     { name: 'FastAPI', icon: markRaw(SiFastapi) },
     { name: 'Go', icon: markRaw(DiGo) },
+    { name: 'Rust', icon: markRaw(SiRust) },
+    { name: 'Bun', icon: markRaw(SiBun) },
+    { name: 'Prisma', icon: markRaw(SiPrisma) },
     { name: '.NET', icon: markRaw(SiDotnet) },
     { name: 'C#', icon: markRaw(SiCsharp) },
     { name: 'MongoDB', icon: markRaw(SiMongodb) },
@@ -69,6 +72,7 @@ const skills: Skill[] = [
     { name: 'Git', icon: markRaw(DiGit) },
     { name: 'Jenkins', icon: markRaw(SiJenkins) },
     { name: 'Postman', icon: markRaw(SiPostman) },
+    { name: 'Swagger', icon: markRaw(SiSwagger) },
     { name: 'Jira', icon: markRaw(SiJira) },
     { name: 'Trello', icon: markRaw(DiTrello) },
     { name: 'Slack', icon: markRaw(SiSlack) },
